@@ -5,7 +5,17 @@
 
 def count_file_lines():
     ######################
-    # Add your code here #
+    try:
+        with open('names.txt', 'r') as file:
+            lines = file.readlines()
+            count = len(lines)
+        
+        print(f'The number of names in the file is: {count}')
+
+    except FileNotFoundError:
+        print("Error: The file 'names.txt' was not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
     ######################
     print('In the count_file_lines function')
 

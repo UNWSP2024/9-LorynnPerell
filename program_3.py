@@ -9,10 +9,32 @@
 # It should handle any ValueError exceptions that are raised when the items that are read from the file 
 # are converted to a number.
 def sum_numbers_from_file():
-    ######################
-    # Add your code here #
-    ######################
-    print('In the sum_numbers_from_file function')
+     try:
+        total = 0
+        count = 0
+
+        with open('numbers.txt', 'r') as file:
+            for line in file:
+                line = line.strip()
+                if line == "":
+                    continue 
+                try:
+                    num = int(line)
+                    total += num
+                    count += 1
+                except ValueError:
+                    print(f"Skipping invalid value: '{line}'")
+
+        print(f"Total of numbers: {total}")
+        if count > 0:
+            print(f"Average of numbers: {total / count:.2f}")
+        else:
+            print("No valid numbers found.")
+
+    except FileNotFoundError:
+        print("Error: 'numbers.txt' not found. Make sure it’s in the same folder as this program.")
+    except IOError:
+        print("Error: Problem reading the file.")
 
 # You don't need to change anything below this line:
 if __name__ == '__main__':
